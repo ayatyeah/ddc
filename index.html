@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DDC — Digital Development Center</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <canvas id="scrub-canvas" class="scrub-canvas"></canvas>
+    <div id="loading" class="loading-overlay"><span class="loading-text">DDC</span></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- TICKER -->
+    <div class="ticker-bar">
+        <div class="ticker-inner">
+            <span>НБРК · Национальный Банк Казахстана</span>
+            <span class="ticker-sep">·</span>
+            <span>25 лет на рынке ИТ-услуг</span>
+            <span class="ticker-sep">·</span>
+            <span>50 систем разработано — 24 в эксплуатации</span>
+            <span class="ticker-sep">·</span>
+            <span>Астана · Мангилик Ел 57А</span>
+            <span class="ticker-sep">·</span>
+            <span>Контакт-центр 1477</span>
+            <span class="ticker-sep">·</span>
+            <span>Технологический оператор данных с 2021</span>
+            <span class="ticker-sep">·</span>
+            <span>НБРК · Национальный Банк Казахстана</span>
+            <span class="ticker-sep">·</span>
+            <span>25 лет на рынке ИТ-услуг</span>
+            <span class="ticker-sep">·</span>
+            <span>50 систем разработано — 24 в эксплуатации</span>
+            <span class="ticker-sep">·</span>
+            <span>Астана · Мангилик Ел 57А</span>
+            <span class="ticker-sep">·</span>
+            <span>Контакт-центр 1477</span>
+            <span class="ticker-sep">·</span>
+            <span>Технологический оператор данных с 2021</span>
+            <span class="ticker-sep">·</span>
+        </div>
+    </div>
+
+    <!-- ISLAND NAV -->
+    <header id="mainHeader">
+        <div class="header-inner">
+            <div class="logo-block">
+                <div class="logo-main">DDC</div>
+            </div>
+            <div class="nav-island">
+                <input type="checkbox" id="menu-toggle" class="menu-toggle">
+                <label for="menu-toggle" class="hamburger" aria-label="Меню">
+                    <span></span><span></span><span></span>
+                </label>
+                <nav>
+                    <a href="#hero" data-lang="nav-home">Главная</a>
+                    <a href="#services" data-lang="nav-services">Услуги</a>
+                    <a href="#about" data-lang="nav-about">О нас</a>
+                    <a href="#mission" data-lang="nav-mission">Миссия</a>
+                    <a href="#contacts" data-lang="nav-contacts">Контакты</a>
+                </nav>
+            </div>
+            <div class="header-right">
+                <div class="lang-switch">
+                    <button class="lang-btn active" onclick="setLang('ru')">РУ</button>
+                    <button class="lang-btn" onclick="setLang('kz')">ҚЗ</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-wrap">
+
+        <!-- HERO -->
+        <section id="hero" class="hero">
+            <div class="hero-content">
+                <div class="hero-eyebrow">Национальный Банк Республики Казахстан</div>
+                <h1 class="hero-title" data-lang="hero-title">Цифровые решения<br><em>для финансовой<br>стабильности</em></h1>
+                <div class="hero-meta">
+                    <div class="hero-stat">
+                        <span class="stat-num">25</span>
+                        <span class="stat-label" data-lang="stat-1">лет опыта</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="stat-num">50</span>
+                        <span class="stat-label" data-lang="stat-2">систем создано</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="stat-num">1996</span>
+                        <span class="stat-label" data-lang="stat-3">год основания</span>
+                    </div>
+                </div>
+                <div class="hero-actions">
+                    <a href="#services" class="btn-primary" data-lang="hero-btn-catalog">Каталог услуг</a>
+                    <a href="#contacts" class="btn-ghost" data-lang="hero-btn-report">Связаться</a>
+                </div>
+            </div>
+            <div class="scroll-hint">
+                <span class="scroll-hint-label">Scroll</span>
+                <div class="scroll-hint-track"><div class="scroll-hint-dot"></div></div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section id="services" class="section">
+            <div class="section-head">
+                <div class="section-tag" data-lang="nav-services">Услуги</div>
+                <h2 class="section-title" data-lang="services-title">Услуги</h2>
+                <p class="section-sub" data-lang="services-sub">Цифровые и инфраструктурные сервисы для стабильной работы финансовых и государственных ИТ-систем.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.63a19.79 19.79 0 01-3.07-8.57A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14h-.08z"/></svg>
+                    </div>
+                    <h3 data-lang="service-1-title">Контакт-центр 1477</h3>
+                    <p data-lang="service-1-desc">Консультационная и техническая поддержка пользователей.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                    </div>
+                    <h3 data-lang="service-2-title">Оператор портала закупок</h3>
+                    <p data-lang="service-2-desc">Эксплуатация и сопровождение платформы закупок.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4.03 3-9 3S3 13.66 3 12"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/></svg>
+                    </div>
+                    <h3 data-lang="service-3-title">Технологический оператор данных</h3>
+                    <p data-lang="service-3-desc">Обработка, хранение и управление данными.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </div>
+                    <h3 data-lang="service-4-title">Единый центр ИТ-услуг</h3>
+                    <p data-lang="service-4-desc">Полный цикл поддержки ИТ-инфраструктуры.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3 data-lang="service-5-title">Информационная безопасность</h3>
+                    <p data-lang="service-5-desc">Защита систем и данных, мониторинг угроз.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    </div>
+                    <h3 data-lang="service-6-title">Финансовая отчётность</h3>
+                    <p data-lang="service-6-desc">Сбор, обработка и сопровождение отчётных данных.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="section">
+            <div class="section-head">
+                <div class="section-tag" data-lang="nav-about">О нас</div>
+                <h2 class="section-title" data-lang="about-title">О нас</h2>
+                <p class="section-sub" data-lang="about-sub">Лидер цифровой трансформации, передовые ИТ-решения для Национального Банка.</p>
+            </div>
+
+            <!-- TIMELINE -->
+            <div class="timeline-wrap">
+                <div class="timeline-track"></div>
+                <div class="timeline-item reveal">
+                    <span class="tl-year">1996</span>
+                    <div class="tl-dot"></div>
+                    <span class="tl-desc" data-lang="hist-1">Создание Банковского сервисного бюро.</span>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="tl-year">2003</span>
+                    <div class="tl-dot"></div>
+                    <span class="tl-desc" data-lang="hist-2">Сертификация ISO 9001.</span>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="tl-year">2015</span>
+                    <div class="tl-dot"></div>
+                    <span class="tl-desc" data-lang="hist-3">Преобразование в АО «Банковское сервисное бюро».</span>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="tl-year">2017</span>
+                    <div class="tl-dot"></div>
+                    <span class="tl-desc" data-lang="hist-4">Развитие сервисной модели.</span>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="tl-year">2020</span>
+                    <div class="tl-dot"></div>
+                    <span class="tl-desc" data-lang="hist-5">Запуск портала закупок и контакт-центра 1477.</span>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="tl-year">2025</span>
+                    <div class="tl-dot active"></div>
+                    <span class="tl-desc" data-lang="hist-6">Преобразование в АО «Центр цифрового развития».</span>
+                </div>
+            </div>
+
+            <!-- DIRECTORS -->
+            <h3 class="subsection-title" data-lang="directors-title">Совет директоров</h3>
+            <div class="team-grid">
+                <div class="team-card reveal">
+                    <div class="team-photo-wrap"><img src="people/Zhalenov_Binur.jpg" alt="Жаленов Бинур Муратович" class="team-photo" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 80 80\'><rect width=\'80\' height=\'80\' fill=\'%2390CAF922\'/><text x=\'50%25\' y=\'55%25\' text-anchor=\'middle\' fill=\'%232196F3\' font-size=\'28\' font-family=\'serif\'>ЖБ</text></svg>'"></div>
+                    <div class="team-info"><div class="team-name">Жаленов Бинур Муратович</div><div class="team-role">Председатель Совета директоров</div></div>
+                </div>
+                <div class="team-card reveal">
+                    <div class="team-photo-wrap"><img src="people/Uzbekov_Askhat.png" alt="Узбеков Асхат Архатович" class="team-photo" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 80 80\'><rect width=\'80\' height=\'80\' fill=\'%2390CAF922\'/><text x=\'50%25\' y=\'55%25\' text-anchor=\'middle\' fill=\'%232196F3\' font-size=\'28\' font-family=\'serif\'>УА</text></svg>'"></div>
+                    <div class="team-info"><div class="team-name">Узбеков Асхат Архатович</div><div class="team-role">Член Совета директоров, Директор ДИТ НБ РК</div></div>
+                </div>
+                <div class="team-card reveal">
+                    <div class="team-photo-wrap"><img src="people/Bayan_Kb.png" alt="Конирбаев Баян Кайратович" class="team-photo" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 80 80\'><rect width=\'80\' height=\'80\' fill=\'%2390CAF922\'/><text x=\'50%25\' y=\'55%25\' text-anchor=\'middle\' fill=\'%232196F3\' font-size=\'28\' font-family=\'serif\'>КБ</text></svg>'"></div>
+                    <div class="team-info"><div class="team-name">Конирбаев Баян Кайратович</div><div class="team-role">Независимый директор</div></div>
+                </div>
+                <div class="team-card reveal">
+                    <div class="team-photo-wrap"><img src="people/Arinova_Aizhan.jpg" alt="Аринова Айжан Бейбытовна" class="team-photo" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 80 80\'><rect width=\'80\' height=\'80\' fill=\'%2390CAF922\'/><text x=\'50%25\' y=\'55%25\' text-anchor=\'middle\' fill=\'%232196F3\' font-size=\'28\' font-family=\'serif\'>АА</text></svg>'"></div>
+                    <div class="team-info"><div class="team-name">Аринова Айжан Бейбытовна</div><div class="team-role">Член Совета директоров, Директор ДЦТ</div></div>
+                </div>
+                <div class="team-card reveal">
+                    <div class="team-photo-wrap"><img src="people/Alpamysov_Abai.png" alt="Алпамысов Абай Абдисаметович" class="team-photo" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 80 80\'><rect width=\'80\' height=\'80\' fill=\'%2390CAF922\'/><text x=\'50%25\' y=\'55%25\' text-anchor=\'middle\' fill=\'%232196F3\' font-size=\'28\' font-family=\'serif\'>АА</text></svg>'"></div>
+                    <div class="team-info"><div class="team-name">Алпамысов Абай Абдисаметович</div><div class="team-role">Независимый директор</div></div>
+                </div>
+                <div class="team-card reveal">
+                    <div class="team-photo-wrap"><img src="people/Amardinov.jpg" alt="Амардинов Малик Алимжанович" class="team-photo" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 80 80\'><rect width=\'80\' height=\'80\' fill=\'%2390CAF922\'/><text x=\'50%25\' y=\'55%25\' text-anchor=\'middle\' fill=\'%232196F3\' font-size=\'28\' font-family=\'serif\'>АМ</text></svg>'"></div>
+                    <div class="team-info"><div class="team-name">Амардинов Малик Алимжанович</div><div class="team-role">Член Совета директоров — Председатель Правления</div></div>
+                </div>
+                <div class="team-card reveal">
+                    <div class="team-photo-wrap"><img src="people/Marat_Askar.png" alt="Марат Аскар" class="team-photo" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 80 80\'><rect width=\'80\' height=\'80\' fill=\'%2390CAF922\'/><text x=\'50%25\' y=\'55%25\' text-anchor=\'middle\' fill=\'%232196F3\' font-size=\'28\' font-family=\'serif\'>МА</text></svg>'"></div>
+                    <div class="team-info"><div class="team-name">Марат Аскар</div><div class="team-role">Независимый директор</div></div>
+                </div>
+            </div>
+
+            <!-- BOARD -->
+            <h3 class="subsection-title" data-lang="board-title">Правление</h3>
+            <div class="board-message reveal">
+                <div class="board-quote-mark">"</div>
+                <div class="board-content">
+                    <p data-lang="board-text">Более 20 лет ЦЦР успешно осуществляет свою деятельность на рынке ИТ-услуг, что позволило сформировать внушительный портфель успешно реализованных ИТ-проектов для Национального Банка. Деятельность ЦЦР построена на принципах партнёрства, уважения и меритократии.</p>
+                    <div class="board-sig">
+                        <img src="people/Amardinov.jpg" class="board-sig-photo" alt="Амардинов Малик" onerror="this.style.display='none'">
+                        <div>
+                            <div class="board-sig-name">Амардинов Малик Алимжанович</div>
+                            <div class="board-sig-role">Председатель Правления</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-card reveal">
+                    <div class="team-photo-wrap"><img src="people/Amardinov.jpg" alt="Амардинов Малик" class="team-photo" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 80 80\'><rect width=\'80\' height=\'80\' fill=\'%2390CAF922\'/><text x=\'50%25\' y=\'55%25\' text-anchor=\'middle\' fill=\'%232196F3\' font-size=\'28\' font-family=\'serif\'>АМ</text></svg>'"></div>
+                    <div class="team-info"><div class="team-name">Амардинов Малик Алимжанович</div><div class="team-role">Председатель Правления</div></div>
+                </div>
+                <div class="team-card reveal">
+                    <div class="team-photo-wrap"><img src="people/Durmagambetov.jpg" alt="Дурмагамбетов Ерлан" class="team-photo" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 80 80\'><rect width=\'80\' height=\'80\' fill=\'%2390CAF922\'/><text x=\'50%25\' y=\'55%25\' text-anchor=\'middle\' fill=\'%232196F3\' font-size=\'28\' font-family=\'serif\'>ДЕ</text></svg>'"></div>
+                    <div class="team-info"><div class="team-name">Дурмагамбетов Ерлан Дмитриевич</div><div class="team-role">Первый заместитель</div></div>
+                </div>
+                <div class="team-card reveal">
+                    <div class="team-photo-wrap"><img src="people/Kentbekov.jpg" alt="Кентбеков Аргын" class="team-photo" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 80 80\'><rect width=\'80\' height=\'80\' fill=\'%2390CAF922\'/><text x=\'50%25\' y=\'55%25\' text-anchor=\'middle\' fill=\'%232196F3\' font-size=\'28\' font-family=\'serif\'>КА</text></svg>'"></div>
+                    <div class="team-info"><div class="team-name">Кентбеков Аргын Салаватович</div><div class="team-role">Заместитель Председателя</div></div>
+                </div>
+                <div class="team-card reveal">
+                    <div class="team-photo-wrap"><img src="people/Imajanov.jpg" alt="Имажанов Бахытжан" class="team-photo" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 80 80\'><rect width=\'80\' height=\'80\' fill=\'%2390CAF922\'/><text x=\'50%25\' y=\'55%25\' text-anchor=\'middle\' fill=\'%232196F3\' font-size=\'28\' font-family=\'serif\'>ИБ</text></svg>'"></div>
+                    <div class="team-info"><div class="team-name">Имажанов Бахытжан Гылымбекович</div><div class="team-role">Заместитель Председателя</div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MISSION -->
+        <section id="mission" class="section">
+            <div class="section-head">
+                <div class="section-tag" data-lang="nav-mission">Миссия</div>
+                <h2 class="section-title" data-lang="mission-title">Миссия</h2>
+            </div>
+            <div class="mission-quote reveal">
+                <blockquote data-lang="mission-quote">Быть лидером в цифровой трансформации, обеспечивая Национальный Банк и его дочерние структуры передовыми ИТ-решениями, которые ускоряют инновации, обеспечивают стабильность и устанавливают новые стандарты качества.</blockquote>
+            </div>
+            <div class="mission-pillars">
+                <div class="pillar reveal">
+                    <div class="pillar-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+                    </div>
+                    <h3 data-lang="procurement-title">Оператор портала закупок</h3>
+                    <p data-lang="procurement-desc">Определён оператором портала закупок в 2019 году. Портал введён в эксплуатацию 24 июня 2020 года.</p>
+                </div>
+                <div class="pillar reveal">
+                    <div class="pillar-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15.05 5A5 5 0 0119 8.95M15.05 1A9 9 0 0123 8.94m-1 7.98v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.63a19.79 19.79 0 01-3.07-8.57A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+                    </div>
+                    <h3 data-lang="contact-title">Единый контакт-центр НБРК</h3>
+                    <p data-lang="contact-desc">Номер 1477 предоставляет техническую и консультационную поддержку. Бесплатно по Казахстану.</p>
+                </div>
+                <div class="pillar reveal">
+                    <div class="pillar-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                    </div>
+                    <h3 data-lang="data-operator-title">Технологический оператор данных</h3>
+                    <p data-lang="data-operator-desc">С 2021 года наделён статусом Технологического оператора данных НБРК.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACTS -->
+        <section id="contacts" class="section">
+            <div class="section-head">
+                <div class="section-tag" data-lang="nav-contacts">Контакты</div>
+                <h2 class="section-title" data-lang="contacts-title">Контакты</h2>
+            </div>
+            <div class="contacts-wrap">
+                <div class="contact-info reveal">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </div>
+                        <div>
+                            <div class="contact-label" data-lang="address-label">Адрес</div>
+                            <div class="contact-val">Z05T8F6, г. Астана,<br>пр. Мангилик Ел, 57А</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.63a19.79 19.79 0 01-3.07-8.57A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14h-.08z"/></svg>
+                        </div>
+                        <div>
+                            <div class="contact-label">Телефон</div>
+                            <div class="contact-val">+7 (727) 258-49-58</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        </div>
+                        <div>
+                            <div class="contact-label">Email</div>
+                            <div class="contact-val">info@bsbnb.kz</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form reveal">
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label data-lang="form-name">ФИО</label>
+                            <input type="text" placeholder="Иванов Иван Иванович" />
+                        </div>
+                        <div class="form-field">
+                            <label>Email</label>
+                            <input type="email" placeholder="name@company.kz" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label>Телефон</label>
+                            <input type="tel" placeholder="+7 (___) ___-__-__" />
+                        </div>
+                        <div class="form-field">
+                            <label data-lang="form-subject">Тема обращения</label>
+                            <select>
+                                <option value="">Выберите тему</option>
+                                <option value="1">Техническая поддержка</option>
+                                <option value="2">Сотрудничество</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label data-lang="form-message">Сообщение</label>
+                        <textarea placeholder="Опишите ваш вопрос..."></textarea>
+                    </div>
+                    <button class="btn-primary form-submit" data-lang="form-btn">Отправить</button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-logo">
+                    <div class="logo-main">DDC</div>
+                    <div class="footer-logo-sub">Digital Development Center<br><span>National Bank of Kazakhstan</span></div>
+                </div>
+                <div class="footer-nav">
+                    <a href="#hero" data-lang="nav-home">Главная</a>
+                    <a href="#services" data-lang="nav-services">Услуги</a>
+                    <a href="#about" data-lang="nav-about">О нас</a>
+                    <a href="#mission" data-lang="nav-mission">Миссия</a>
+                    <a href="#contacts" data-lang="nav-contacts">Контакты</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span data-lang="copyright">© 1996 DDC. Все права защищены.</span>
+                <span data-lang="developed">Разработано DDC</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
